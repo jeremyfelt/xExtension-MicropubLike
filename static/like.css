@@ -1,0 +1,36 @@
+/* The heart in an article's footer. It borrows FreshRSS's .as-link reset and
+ * .icon image, so each theme styles it like the star next to it. */
+.micropub-like > button.as-link {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: var(--frss-padding-flux-items, 0.5rem);
+}
+
+.micropub-like > button.as-link:disabled .icon {
+	opacity: 0.4;
+}
+
+/* With icons shown as emojis, the heart is text. */
+.micropub-like > button[aria-pressed="true"] span.icon {
+	color: #d63a4a;
+}
+
+/* FreshRSS places notifications at the top of the page, which is off-screen
+ * once an article is scrolled into. */
+#notification.micropub-like-notice {
+	position: fixed;
+}
+
+/* The heart in Reader Layout's article bar. Reader Layout paints --rl-icon
+ * and tints the button when aria-pressed is true. */
+.rl-article-bar .ml-like {
+	--rl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z'/%3E%3C/svg%3E");
+}
+
+.rl-article-bar .ml-like[aria-pressed="true"] {
+	--rl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z'/%3E%3C/svg%3E");
+}
+
+.rl-article-bar .ml-like:disabled {
+	opacity: 0.45;
+}

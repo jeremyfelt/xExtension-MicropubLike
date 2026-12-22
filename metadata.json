@@ -1,0 +1,8 @@
+{
+	"name": "Micropub Like",
+	"author": "Jeremy Felt",
+	"description": "Likes articles on your own site through Micropub.",
+	"version": "0.1.0",
+	"entrypoint": "MicropubLike",
+	"type": "user"
+}

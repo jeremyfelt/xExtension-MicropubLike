@@ -1,0 +1,58 @@
+<?php
+declare(strict_types=1);
+/** @var MicropubLikeExtension $this */
+?>
+<form action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" method="post">
+	<input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>" />
+
+	<p><?= _t('ext.micropub_like.intro') ?></p>
+
+	<div class="form-group">
+		<label class="group-name" for="micropub-endpoint"><?= _t('ext.micropub_like.endpoint') ?></label>
+		<div class="group-controls">
+			<input type="url" id="micropub-endpoint" name="endpoint" class="w100"
+				value="<?= htmlspecialchars($this->endpoint(), ENT_COMPAT, 'UTF-8') ?>"
+				placeholder="https://example.org/wp-json/micropub/1.0/endpoint" />
+			<p class="help"><?= _t('ext.micropub_like.endpoint_help') ?></p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="group-name" for="micropub-token"><?= _t('ext.micropub_like.token') ?></label>
+		<div class="group-controls">
+			<input type="password" id="micropub-token" name="token" class="w100" autocomplete="off"
+				placeholder="<?= $this->token() !== '' ? _t('ext.micropub_like.token_saved') : '' ?>" />
+			<p class="help"><?= _t('ext.micropub_like.token_help') ?></p>
+			<?php if ($this->token() !== '') { ?>
+			<label class="checkbox" for="micropub-forget">
+				<input type="checkbox" id="micropub-forget" name="forget_token" value="1" />
+				<?= _t('ext.micropub_like.forget_token') ?>
+			</label>
+			<?php } ?>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<div class="group-controls">
+			<label class="checkbox" for="micropub-send-title">
+				<input type="checkbox" id="micropub-send-title" name="send_title" value="1"<?= $this->sendsTitle() ? ' checked="checked"' : '' ?> />
+				<?= _t('ext.micropub_like.send_title') ?>
+			</label>
+			<p class="help"><?= _t('ext.micropub_like.send_title_help') ?></p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="group-name" for="micropub-label"><?= _t('ext.micropub_like.label') ?></label>
+		<div class="group-controls">
+			<input type="text" id="micropub-label" name="label" value="<?= $this->label() ?>" />
+			<p class="help"><?= _t('ext.micropub_like.label_help') ?></p>
+		</div>
+	</div>
+
+	<div class="form-group form-actions">
+		<div class="group-controls">
+			<button type="submit" class="btn btn-important"><?= _t('gen.action.submit') ?></button>
+		</div>
+	</div>
+</form>
